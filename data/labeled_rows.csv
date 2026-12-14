@@ -1,0 +1,31 @@
+description,amount,true_category
+Salary,20000,Income
+Pocket money,3000,Income
+Refund from Amazon,450,Income
+Swiggy order,-250,Food
+Zomato dinner,-480,Food
+Dominos pizza,-399,Food
+BigBasket groceries,-1350,Food
+Chai at corner stall,-20,Food
+Canteen lunch,-90,Food
+Uber ride,-210,Travel
+Ola cab to airport,-640,Travel
+Metro card recharge,-200,Travel
+IRCTC train ticket,-780,Travel
+Petrol,-500,Travel
+Electricity bill,-1200,Bills
+Jio recharge,-299,Bills
+Airtel broadband,-799,Bills
+Room rent,-6000,Bills
+Water can delivery,-60,Bills
+Gas cylinder,-950,Bills
+Amazon order,-899.50,Shopping
+Flipkart headphones,-1499,Shopping
+Myntra shirt,-799,Shopping
+Netflix subscription,-199,Entertainment
+Spotify premium,-119,Entertainment
+Movie tickets,-500,Entertainment
+Haircut,-150,Other
+Pharmacy,-230,Other
+Tuition fee,-2500,Other
+Gift for friend,-600,Other

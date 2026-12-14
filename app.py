@@ -21,23 +21,31 @@ with st.form("goal_form", clear_on_submit=True):
             db.add_goal(name.strip(), target_paise, deadline.isoformat())
             st.success("Goal added!")
 
-st.header("Add savings")
-goal_names = {goal["id"]: goal["name"] for goal in db.get_goals()}
+st.header("Add or withdraw savings")
+goals_by_id = {goal["id"]: goal for goal in db.get_goals()}
 
-if not goal_names:
+if not goals_by_id:
     st.info("Add a goal first.")
 else:
     with st.form("savings_form", clear_on_submit=True):
-        goal_id = st.selectbox("Goal", list(goal_names), format_func=goal_names.get)
-        amount = st.number_input("Amount saved (₹)", min_value=0.0, step=100.0)
+        goal_id = st.selectbox(
+            "Goal", list(goals_by_id), format_func=lambda i: goals_by_id[i]["name"]
+        )
+        action = st.radio("Action", ["Save", "Withdraw"], horizontal=True)
+        amount = st.number_input("Amount (₹)", min_value=0.0, step=100.0)
         note = st.text_input("Note (optional)")
-        if st.form_submit_button("Save"):
+        if st.form_submit_button("Confirm"):
+            goal = goals_by_id[goal_id]
             amount_paise = round(amount * 100)
             if amount_paise <= 0:
                 st.error("Enter an amount above zero.")
+            elif action == "Withdraw" and amount_paise > goal["saved_paise"]:
+                st.error("You can't withdraw more than you've saved.")
             else:
+                if action == "Withdraw":
+                    amount_paise = -amount_paise
                 db.add_transaction(goal_id, amount_paise, date.today().isoformat(), note)
-                st.success("Savings added!")
+                st.success(f"{action}: ₹{amount:,.2f} for {goal['name']}")
 
 st.header("Your garden")
 goals = db.get_goals()

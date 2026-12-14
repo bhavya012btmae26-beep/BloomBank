@@ -2,6 +2,7 @@ from datetime import date
 
 import streamlit as st
 import csv_loader
+import categorizer
 import db
 import rules
 db.create_tables()
@@ -86,8 +87,24 @@ if file:
         st.success(f"Loaded {len(good)} rows.")
         if bad:
             st.warning(f"Rejected data rows: {', '.join(map(str, bad))}")
+        totals = {}
         for r in good:
-            st.text(f"{r['date']} | {r['description']} | ₹{r['amount_paise'] / 100:,.2f}")
+            category = categorizer.categorize(r["description"], r["amount_paise"])
+            if r["amount_paise"] < 0:
+                totals[category] = totals.get(category, 0) + (-r["amount_paise"]) / 100
+            st.text(
+                f"{r['date']} | {r['description']} | {category} | "
+                f"₹{r['amount_paise'] / 100:,.2f}"
+            )
+
+        if totals:
+            st.subheader("Spending by category")
+            biggest = max(totals.values())
+            for category, amount in sorted(
+                totals.items(), key=lambda item: item[1], reverse=True
+            ):
+                st.write(f"{category}: ₹{amount:,.2f}")
+                st.progress(amount / biggest)
 
 st.header("Your garden")
 goals = db.get_goals()

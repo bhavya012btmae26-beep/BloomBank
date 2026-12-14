@@ -1,7 +1,7 @@
 from datetime import date
 
 import streamlit as st
-
+import csv_loader
 import db
 import rules
 db.create_tables()
@@ -73,6 +73,22 @@ if "split" in st.session_state:
             st.write(f"{names[goal_id]}: ₹{paise / 100:,.2f}")
         st.caption("This is simple arithmetic, not financial advice.")
         st.button("Save this split", on_click=save_split, args=(split,))
+
+st.header("Upload a statement")
+file = st.file_uploader("CSV file", type="csv")
+
+if file:
+    try:
+        good, bad = csv_loader.load_statement(file)
+    except ValueError as error:
+        st.error(f"Couldn't read this file. {error}")
+    else:
+        st.success(f"Loaded {len(good)} rows.")
+        if bad:
+            st.warning(f"Rejected data rows: {', '.join(map(str, bad))}")
+        for r in good:
+            st.text(f"{r['date']} | {r['description']} | ₹{r['amount_paise'] / 100:,.2f}")
+
 st.header("Your garden")
 goals = db.get_goals()
 

@@ -1,0 +1,10 @@
+date,description,amount
+2026-12-01,Salary,20000
+2026-12-02,Swiggy order,-250
+2026-12-03,Electricity bill,-1200
+2026-12-05,Amazon shopping,-899.50
+2026-12-07,Metro card,-60
+2026-13-05,Bad date,-100
+2026-12-08,Bad amount,abc
+2026-12-09,,-50
+2026-12-10,Zero amount,0

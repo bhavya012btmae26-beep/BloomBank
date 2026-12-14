@@ -1,3 +1,4 @@
+from datetime import date
 def progress_percent(saved_paise, target_paise):
     return max(0, min(saved_paise * 100 // target_paise, 100))
 
@@ -28,3 +29,24 @@ def streak(deposit_dates, today):
         count += 1
         month -= 1
     return count
+def suggest_split(amount_paise, goals, today):
+    remaining, weights = {}, {}
+    for goal in goals:
+        left = goal["target_paise"] - goal["saved_paise"]
+        if left > 0:
+            end = date.fromisoformat(goal["deadline"])
+            months = max(1, (end.year - today.year) * 12 + end.month - today.month)
+            remaining[goal["id"]] = left
+            weights[goal["id"]] = left / months
+
+    total = sum(weights.values())
+    split = {
+        i: min(int(amount_paise * w / total), remaining[i])
+        for i, w in weights.items()
+    }
+    spare = amount_paise - sum(split.values())
+    for i in split:
+        extra = min(spare, remaining[i] - split[i])
+        split[i] += extra
+        spare -= extra
+    return split

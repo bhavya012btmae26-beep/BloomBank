@@ -46,7 +46,33 @@ else:
                     amount_paise = -amount_paise
                 db.add_transaction(goal_id, amount_paise, date.today().isoformat(), note)
                 st.success(f"{action}: ₹{amount:,.2f} for {goal['name']}")
+def save_split(split):
+    for goal_id, paise in split.items():
+        if paise > 0:
+            db.add_transaction(goal_id, paise, date.today().isoformat(), "Payday")
+    del st.session_state["split"]
 
+
+st.header("Payday")
+income = st.number_input("Paycheck (₹)", min_value=0.0, step=1000.0)
+share = st.slider("Percent to save", 0, 100, 20)
+
+if st.button("💰 Payday"):
+    # rupees × percent gives paise
+    st.session_state["split"] = rules.suggest_split(
+        round(income * share), db.get_goals(), date.today()
+    )
+
+if "split" in st.session_state:
+    split = st.session_state["split"]
+    names = {goal["id"]: goal["name"] for goal in db.get_goals()}
+    if not any(split.values()):
+        st.info("Nothing to split. Check the amount, or add an unfinished goal.")
+    else:
+        for goal_id, paise in split.items():
+            st.write(f"{names[goal_id]}: ₹{paise / 100:,.2f}")
+        st.caption("This is simple arithmetic, not financial advice.")
+        st.button("Save this split", on_click=save_split, args=(split,))
 st.header("Your garden")
 goals = db.get_goals()
 

@@ -35,3 +35,32 @@ def create_tables():
             )
             """
         )
+def add_goal(name, target_paise, deadline):
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT INTO goals (name, target_paise, deadline) VALUES (?, ?, ?)",
+            (name, target_paise, deadline),
+        )
+
+
+def add_transaction(goal_id, amount_paise, txn_date, note=""):
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT INTO transactions (goal_id, amount_paise, txn_date, note) "
+            "VALUES (?, ?, ?, ?)",
+            (goal_id, amount_paise, txn_date, note),
+        )
+
+
+def get_goals():
+    with get_connection() as conn:
+        return conn.execute(
+            """
+            SELECT goals.*,
+                   COALESCE(SUM(transactions.amount_paise), 0) AS saved_paise
+            FROM goals
+            LEFT JOIN transactions ON transactions.goal_id = goals.id
+            GROUP BY goals.id
+            ORDER BY goals.id
+            """
+        ).fetchall()

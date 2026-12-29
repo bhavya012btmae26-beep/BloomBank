@@ -6,6 +6,7 @@ import categorizer
 import db
 import rules
 db.create_tables()
+db.load_demo_data(date.today())
 
 st.title("🌸 BloomBank")
 

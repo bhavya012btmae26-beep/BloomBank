@@ -73,3 +73,20 @@ def get_deposit_dates(goal_id):
             (goal_id,),
         ).fetchall()
     return [row["txn_date"] for row in rows]
+
+def load_demo_data(today):
+    """If the database has no goals, add made-up demo goals."""
+    if get_goals():
+        return
+    demo = [
+        ("New laptop", 5000000, "2027-06-30", [(500000, -2), (700000, -1), (600000, 0)]),
+        ("Goa trip", 2000000, "2027-03-31", [(300000, -1), (200000, 0)]),
+        ("Phone", 1500000, "2027-09-30", [(100000, -4)]),
+    ]
+    for name, target, deadline, deposits in demo:
+        add_goal(name, target, deadline)
+        goal_id = get_goals()[-1]["id"]
+        for paise, months_ago in deposits:
+            month = today.year * 12 + today.month - 1 + months_ago
+            year, m = divmod(month, 12)
+            add_transaction(goal_id, paise, f"{year}-{m + 1:02d}-05", "Demo")

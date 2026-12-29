@@ -40,6 +40,8 @@ def suggest_split(amount_paise, goals, today):
             weights[goal["id"]] = left / months
 
     total = sum(weights.values())
+    if total == 0 or amount_paise <= 0:
+        return {}
     split = {
         i: min(int(amount_paise * w / total), remaining[i])
         for i, w in weights.items()

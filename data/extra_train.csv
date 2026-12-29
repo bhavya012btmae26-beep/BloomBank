@@ -1,0 +1,42 @@
+description,amount,true_category
+Uber Go trip home,-190,Travel
+Uber auto to college,-85,Travel
+Ola ride to office,-230,Travel
+Ola Money cab,-310,Travel
+Metro token,-40,Travel
+Metro card top up,-300,Travel
+Amazon delivery,-799,Shopping
+Amazon Pay purchase,-1450,Shopping
+Amazon gadget order,-2200,Shopping
+Flipkart order,-1250,Shopping
+Gift for sister,-650,Shopping
+Gift hamper,-1100,Shopping
+Netflix monthly plan,-499,Entertainment
+Netflix mobile plan,-199,Entertainment
+Spotify family plan,-179,Entertainment
+Spotify student plan,-59,Entertainment
+Disney Hotstar plan,-299,Entertainment
+Movie night tickets,-450,Entertainment
+Gaming zone,-300,Entertainment
+Haircut and shave,-200,Other
+Hair salon visit,-450,Other
+Barber shop,-120,Other
+Pharmacy purchase,-380,Other
+Medical store,-260,Other
+Chemist medicines,-310,Other
+Gift for friend birthday,-500,Other
+Cash to roommate,-700,Other
+Medicines for cold,-180,Other
+Course fee,-3000,Bills
+Coaching fee,-4500,Bills
+School tuition,-6000,Bills
+Mobile bill,-450,Bills
+Metro card recharge online,-500,Travel
+Uber ride to airport,-650,Travel
+Amazon order delivery,-999,Shopping
+Zomato order,-350,Food
+Swiggy dinner,-420,Food
+Canteen snacks,-70,Food
+Chai and biscuits,-30,Food
+Salary for November,22000,Income
+Pocket money from parents,3000,Income

@@ -12,7 +12,7 @@ def load(path):
         ]
 
 
-train_rows = load("data/more_rows.csv")
+train_rows = load("data/more_rows.csv") + load("data/extra_train.csv")
 test_rows = load("data/labeled_rows.csv")
 
 model = NaiveBayes()

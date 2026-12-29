@@ -50,3 +50,21 @@ def suggest_split(amount_paise, goals, today):
         split[i] += extra
         spare -= extra
     return split
+
+def is_wilted(deposit_dates, today):
+    """A plant wilts if there was no deposit last month or this month."""
+    if not deposit_dates:
+        return False  # a brand-new goal hasn't missed anything yet
+    months = {int(d[:4]) * 12 + int(d[5:7]) for d in deposit_dates}
+    this_month = today.year * 12 + today.month
+    return this_month not in months and this_month - 1 not in months
+
+def badges(percent, streak_months, has_deposit):
+    earned = []
+    if has_deposit:
+        earned.append("🌱 First deposit")
+    if streak_months >= 3:
+        earned.append("🔥 3-month streak")
+    if percent >= 100:
+        earned.append("🏅 Goal reached")
+    return earned

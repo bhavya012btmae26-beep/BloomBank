@@ -68,3 +68,30 @@ def badges(percent, streak_months, has_deposit):
     if percent >= 100:
         earned.append("🏅 Goal reached")
     return earned
+
+
+
+def months_left(deadline, today):
+    end = date.fromisoformat(deadline)
+    return max(1, (end.year - today.year) * 12 + end.month - today.month)
+
+
+def monthly_needed(goal, today):
+    left = goal["target_paise"] - goal["saved_paise"]
+    if left <= 0:
+        return 0
+    return -(-left // months_left(goal["deadline"], today))  # rounds up
+
+
+def expected_finish(goal, deposit_dates, today):
+    left = goal["target_paise"] - goal["saved_paise"]
+    if left <= 0 or not deposit_dates or goal["saved_paise"] <= 0:
+        return None
+    first = min(deposit_dates)
+    active = (today.year * 12 + today.month) - (int(first[:4]) * 12 + int(first[5:7])) + 1
+    pace = goal["saved_paise"] // max(1, active)  # average saved per month
+    if pace <= 0:
+        return None
+    n = -(-left // pace)
+    year, month = divmod(today.year * 12 + today.month - 1 + n, 12)
+    return date(year, month + 1, 1)

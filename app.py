@@ -129,6 +129,15 @@ for index, goal in enumerate(goals):
         st.progress(percent)
         st.write(f"{stage} · {percent}% · {rules.points(percent)} points")
         st.write(f"🔥 Streak: {rules.streak(dates, date.today())} month(s)")
+        if percent < 100:
+            need = rules.monthly_needed(goal, date.today())
+            st.write(f"📅 Save ₹{need / 100:,.2f} a month to finish by {goal['deadline']}")
+            finish = rules.expected_finish(goal, dates, date.today())
+            if finish:
+                st.write(f"⏳ At your pace: {finish:%b %Y}")
+            else:
+                st.write("⏳ Save something to see a finish date")
+            st.caption("Simple arithmetic, not financial advice.")
         for badge in rules.badges(percent, rules.streak(dates, date.today()), bool(dates)):
             st.write(badge)
         if wilted:

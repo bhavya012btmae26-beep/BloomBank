@@ -64,3 +64,12 @@ def get_goals():
             ORDER BY goals.id
             """
         ).fetchall()
+
+def get_deposit_dates(goal_id):
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT txn_date FROM transactions "
+            "WHERE goal_id = ? AND amount_paise > 0",
+            (goal_id,),
+        ).fetchall()
+    return [row["txn_date"] for row in rows]

@@ -116,6 +116,10 @@ columns = st.columns(3)
 for index, goal in enumerate(goals):
     percent = rules.progress_percent(goal["saved_paise"], goal["target_paise"])
     emoji, stage = rules.plant_stage(percent)
+    dates = db.get_deposit_dates(goal["id"])
+    wilted = rules.is_wilted(dates, date.today()) and percent < 100
+    if wilted:
+        emoji = "🥀"
     with columns[index % 3].container(border=True):
         st.markdown(
             f"<div style='font-size:64px; text-align:center'>{emoji}</div>",
@@ -124,6 +128,11 @@ for index, goal in enumerate(goals):
         st.subheader(goal["name"])
         st.progress(percent)
         st.write(f"{stage} · {percent}% · {rules.points(percent)} points")
+        st.write(f"🔥 Streak: {rules.streak(dates, date.today())} month(s)")
+        for badge in rules.badges(percent, rules.streak(dates, date.today()), bool(dates)):
+            st.write(badge)
+        if wilted:
+            st.warning("Wilted. Any deposit brings it back.")
         st.caption(
             f"₹{goal['saved_paise'] / 100:,.2f} of ₹{goal['target_paise'] / 100:,.2f}"
         )

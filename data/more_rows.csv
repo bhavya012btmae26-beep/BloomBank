@@ -1,0 +1,130 @@
+description,amount,true_category
+Stipend from internship,15000,Income
+Freelance design payment,6000,Income
+Cashback from Paytm,50,Income
+Bank interest credited,120,Income
+Refund from Flipkart,899,Income
+Scholarship credit,8000,Income
+Birthday money from uncle,2000,Income
+Salary credited,25000,Income
+Tutoring payment,1500,Income
+Friend returned loan,1000,Income
+GPay reward,25,Income
+Dividend credit,340,Income
+Diwali bonus,5000,Income
+Rent share from roommate,4000,Income
+Refund from Myntra,1299,Income
+Zomato biryani order,-420,Food
+Tea at roadside stall,-15,Food
+Evening samosa,-30,Food
+Cafe Coffee Day,-250,Food
+Starbucks latte,-380,Food
+Vegetable vendor,-180,Food
+Milk packets,-120,Food
+Maggi and snacks,-95,Food
+McDonalds burger,-210,Food
+Monthly tiffin service,-3000,Food
+Ice cream parlour,-150,Food
+Dhaba dinner with friends,-900,Food
+Fruit seller,-200,Food
+Bakery pastry,-110,Food
+Blinkit groceries,-640,Food
+Juice centre,-80,Food
+Pani puri,-40,Food
+Momos at market,-70,Food
+South Indian breakfast,-130,Food
+Subway sandwich,-260,Food
+Swiggy Instamart order,-520,Food
+Kirana store rations,-850,Food
+Dosa at Saravana,-160,Food
+Cold drink and chips,-60,Food
+Birthday cake order,-700,Food
+Paratha at highway stop,-140,Food
+Tea and biscuits,-25,Food
+Lassi at sweet shop,-50,Food
+Ola cab to station,-180,Travel
+Auto rickshaw fare,-60,Travel
+Delhi metro recharge,-500,Travel
+Petrol at pump,-500,Travel
+Bus ticket,-120,Travel
+Rapido bike taxi,-70,Travel
+IndiGo flight booking,-4800,Travel
+FASTag recharge,-1000,Travel
+Parking fee at mall,-50,Travel
+Redbus ticket to Jaipur,-650,Travel
+Toll plaza payment,-155,Travel
+Cab to airport,-700,Travel
+Hotel stay in Goa,-6500,Travel
+Hostel booking Manali,-1800,Travel
+E-rickshaw fare,-30,Travel
+Tatkal train ticket,-1100,Travel
+Cycle rental,-100,Travel
+Taxi from railway station,-250,Travel
+Airport shuttle,-300,Travel
+Ferry ticket,-90,Travel
+Diesel fill-up,-1500,Travel
+Local train monthly pass,-450,Travel
+Electricity bill BSES,-1200,Bills
+Jio mobile recharge,-299,Bills
+Airtel postpaid bill,-599,Bills
+Broadband Wi-Fi bill,-799,Bills
+Water bill,-250,Bills
+Gas cylinder booking,-900,Bills
+Tata Play DTH recharge,-350,Bills
+House rent,-9000,Bills
+Hostel fees,-12000,Bills
+Credit card bill payment,-5000,Bills
+LIC insurance premium,-2500,Bills
+Society maintenance charges,-1500,Bills
+College tuition fee,-25000,Bills
+Google One storage,-130,Bills
+Phone EMI,-2000,Bills
+Newspaper subscription,-200,Bills
+Hostel mess fee,-3500,Bills
+Property tax,-3000,Bills
+Vi mobile recharge,-239,Bills
+ACT internet recharge,-850,Bills
+Municipal water tax,-400,Bills
+YouTube Premium,-129,Entertainment
+Amazon Prime annual plan,-1499,Entertainment
+PVR movie tickets,-600,Entertainment
+Concert tickets,-2500,Entertainment
+Bowling with friends,-500,Entertainment
+Steam game purchase,-799,Entertainment
+Cricket match tickets,-1200,Entertainment
+Escape room,-700,Entertainment
+Flipkart sale purchase,-1599,Shopping
+Myntra jeans,-1799,Shopping
+Nike shoes,-4999,Shopping
+Zara shirt,-1990,Shopping
+Croma earphones,-1499,Shopping
+Bookstore notebooks,-350,Shopping
+Meesho kurti,-599,Shopping
+Decathlon sports shoes,-2499,Shopping
+Ajio jacket,-2299,Shopping
+Nykaa skincare,-899,Shopping
+Phone case,-299,Shopping
+Reliance Digital charger,-799,Shopping
+Stationery shop,-220,Shopping
+IKEA study table,-6500,Shopping
+Titan watch,-3500,Shopping
+Backpack from Wildcraft,-1800,Shopping
+Lenskart glasses,-2500,Shopping
+Tailor stitching charges,-400,Shopping
+Mall shopping,-2200,Shopping
+Laptop sleeve,-999,Shopping
+Saree from market,-1800,Shopping
+Bata sandals,-1100,Shopping
+Mobile screen guard,-199,Shopping
+Doctor consultation,-500,Other
+Apollo Pharmacy medicines,-420,Other
+ATM cash withdrawal,-2000,Other
+Transfer to friend,-1000,Other
+Haircut at salon,-300,Other
+Gym membership,-1500,Other
+Temple donation,-101,Other
+Bank charges,-45,Other
+Laundry service,-250,Other
+Bike repair,-800,Other
+Library fine,-50,Other
+Photocopy and printing,-60,Other

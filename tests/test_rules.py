@@ -95,3 +95,18 @@ def test_monthly_needed_rounds_up():
 def test_monthly_needed_zero_when_finished():
     goal = {"target_paise": 1000, "saved_paise": 1000, "deadline": "2027-05-14"}
     assert rules.monthly_needed(goal, date(2026, 12, 14)) == 0
+
+
+
+def test_suggest_split_with_no_unfinished_goals():
+    goals = [
+        {"id": 1, "target_paise": 100000, "saved_paise": 100000, "deadline": "2027-03-01"},
+    ]
+    assert rules.suggest_split(400000, goals, date(2026, 12, 14)) == {}
+
+
+def test_suggest_split_with_zero_amount():
+    goals = [
+        {"id": 1, "target_paise": 100000, "saved_paise": 0, "deadline": "2027-03-01"},
+    ]
+    assert rules.suggest_split(0, goals, date(2026, 12, 14)) == {}
